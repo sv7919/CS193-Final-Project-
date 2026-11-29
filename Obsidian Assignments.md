@@ -21,28 +21,20 @@ Add your classes here before adding their assignments. Each class code must be u
 | Class code | Class name |
 | --- | --- |
 | CS193 | Tools for Computer Science |
-| MATH161 | Calculus I |
-| ENGL106 | Writing |
-| PHYS172 | Modern Mechanics |
-| CHEM115 | General Chemistry |
-| HIST151 | American History |
-
+| MATH165 | Calculus I |
+| CS176 | Python and Data Essentials|
+| PSY 120| Psychology |
 ## Assignments
 
 | Title | Due date | Priority | Class | Exam date |
 | --- | --- | --- | --- | --- |
 | Implement assignment data loading | 2026-12-01 | 5 | CS193 | |
 | Write final project README | 2026-12-04 | 4 | CS193 | |
-| Complete derivative practice | 2026-12-02 | | MATH161 | 2026-12-03 |
-| Review practice exam problems | 2026-12-03 | 4 | MATH161 | 2026-12-03 |
-| Draft research essay | 2026-12-05 | | ENGL106 | |
-| Submit peer review notes | 2026-12-07 | 2 | ENGL106 | |
-| Finish forces problem set | 2026-11-30 | 4 | PHYS172 | 2026-12-02 |
-| Prepare motion lab report | 2026-12-04 | | PHYS172 | |
-| Balance chemical equations | 2026-12-01 | 4 | CHEM115 | 2026-12-04 |
-| Review periodic trends | 2026-12-03 | | CHEM115 | 2026-12-04 |
-| Analyze primary sources | 2026-12-02 | 3 | HIST151 | |
-| Outline history essay | 2026-12-06 | 2 | HIST151 | |
+| Complete derivative practice | 2026-12-02 | | MATH165 | 2026-12-03 |
+| Review practice exam problems | 2026-12-03 | 4 | MATH165 | 2026-12-03 |
+| Create graphs for final project | 2026-12-06 | 5 | CS176 | |
+| Review unit 12 videos | 2026-11-29 | | PSY120| |
+| Study for Psychology test | 2026-12-05 | PSY120 | 3 | 2026-12-15 |
 
 ## Adding an assignment
 
