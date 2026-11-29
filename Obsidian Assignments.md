@@ -9,6 +9,7 @@ Each assignment must occupy one row in the Assignments table and have:
 - **Title:** a nonempty assignment title.
 - **Due date:** a real calendar date written as `YYYY-MM-DD`, such as `2026-12-04`.
 - **Priority:** optional; leave the cell blank or enter a whole number from `1` (lowest) to `5` (highest). A blank priority means the intended default is `3`.
+- **Exam date:** optional; enter the relevant upcoming exam as `YYYY-MM-DD`, or leave blank. Exams today or in the future boost the score; past exams do not.
 - **Class:** a class code that exactly matches an entry in the Classes table, such as `CS193`.
 
 Use one class per assignment. Do not put line breaks or the pipe character (`|`) inside a table cell. To add or remove an assignment, add or remove its entire row. Dates below are examples; replace them with your actual deadlines.
@@ -25,33 +26,33 @@ Add your classes here before adding their assignments. Each class code must be u
 
 ## Assignments
 
-| Title | Due date | Priority | Class |
-| --- | --- | --- | --- |
-| Implement assignment data loading | 2026-12-01 | 5 | CS193 |
-| Write final project README | 2026-12-04 | 4 | CS193 |
-| Complete derivative practice | 2026-12-02 | | MATH161 |
-| Review practice exam problems | 2026-12-03 | 4 | MATH161 |
-| Draft research essay | 2026-12-05 | | ENGL106 |
-| Submit peer review notes | 2026-12-07 | 2 | ENGL106 |
+| Title | Due date | Priority | Class | Exam date |
+| --- | --- | --- | --- | --- |
+| Implement assignment data loading | 2026-12-01 | 5 | CS193 | |
+| Write final project README | 2026-12-04 | 4 | CS193 | |
+| Complete derivative practice | 2026-12-02 | | MATH161 | 2026-12-03 |
+| Review practice exam problems | 2026-12-03 | 4 | MATH161 | 2026-12-03 |
+| Draft research essay | 2026-12-05 | | ENGL106 | |
+| Submit peer review notes | 2026-12-07 | 2 | ENGL106 | |
 
 ## Adding an assignment
 
 Copy this row into the Assignments table and replace the placeholders:
 
 ```text
-| Assignment title | YYYY-MM-DD | | CLASS_CODE |
+| Assignment title | YYYY-MM-DD | | CLASS_CODE | |
 ```
 
 For example, a task with an explicit priority:
 
 ```text
-| Finish shell scripting exercises | 2026-12-06 | 4 | CS193 |
+| Finish shell scripting exercises | 2026-12-06 | 4 | CS193 | 2026-12-08 |
 ```
 
 Or a task using the default priority:
 
 ```text
-| Read the next chapter | 2026-12-08 | | ENGL106 |
+| Read the next chapter | 2026-12-08 | | ENGL106 | |
 ```
 
 ## Planner integration
@@ -64,5 +65,6 @@ code-fenced examples elsewhere in the note are ignored.
 
 To add or remove tasks, edit rows here and save the note. Changes appear on the
 next planner run. The planner does not modify your note. No Obsidian plugin is
-required. Markdown input has no exam-date or completion field; JSON input still
-supports those fields if you need them.
+required. The optional Exam date column feeds the existing exam scoring weight.
+Older four-column notes still work without an exam bonus. Markdown has no completion
+field; JSON input still supports completion flags.

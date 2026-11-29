@@ -30,6 +30,42 @@ class ObsidianTests(unittest.TestCase):
         tasks = obsidian.parse_note(note('| Default | 2026-12-01 | | CS193 |\n| High | 2026-12-02 | 5 | CS193 |'))
         self.assertEqual([t['priority'] for t in tasks], [3, 5])
 
+    def exam_note(self, rows):
+        return note(rows).replace('| Title | Due date | Priority | Class |',
+                                  '| Title | Due date | Priority | Class | Exam date |').replace(
+                                      '| --- | --- | --- | --- |', '| --- | --- | --- | --- | --- |')
+
+    def test_optional_exam_and_invalid_dates(self):
+        self.assertIsNone(obsidian.parse_note(note())[0]['exam_date'])
+        for exam, expected in [('', None), ('2026-12-03', '2026-12-03')]:
+            tasks = obsidian.parse_note(self.exam_note(f'| Task | 2026-12-01 | | CS193 | {exam} |'))
+            self.assertEqual(tasks[0]['exam_date'], expected)
+        for exam in ['2026-02-30', '12/03/2026', 'tomorrow']:
+            with self.assertRaisesRegex(ValueError, 'line.*exam date'):
+                obsidian.parse_note(self.exam_note(f'| Task | 2026-12-01 | | CS193 | {exam} |'))
+
+    def test_exam_scoring_through_planner(self):
+        with tempfile.TemporaryDirectory(prefix='exam note ') as directory:
+            folder = Path(directory)
+            config = json.loads((ROOT / 'config.example.json').read_text())
+            config.update(assignment_file='Tasks.md', top_n=10, weights={'due': 0, 'exam': 5, 'priority': 0})
+            (folder / 'config.json').write_text(json.dumps(config))
+            rows = [
+                '| Z overdue | 2026-11-28 | 1 | CS193 | |',
+                '| Today | 2026-12-10 | 1 | CS193 | 2026-11-29 |',
+                '| Near | 2026-12-10 | 1 | CS193 | 2026-11-30 |',
+                '| Far | 2026-12-10 | 1 | CS193 | 2026-12-05 |',
+                '| A blank | 2026-12-10 | 1 | CS193 | |',
+                '| B past | 2026-12-10 | 1 | CS193 | 2026-11-28 |',
+            ]
+            (folder / 'Tasks.md').write_text(self.exam_note('\n'.join(rows)))
+            result = subprocess.run(['bash', str(ROOT / 'planner.sh'), '--config',
+                                     str(folder / 'config.json'), '--date', '2026-11-29'],
+                                    text=True, capture_output=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            titles = [line.split(': ', 1)[1].split(' —')[0] for line in result.stdout.splitlines() if line.startswith('[ ]')]
+            self.assertEqual(titles, ['Z overdue', 'Today', 'Near', 'Far', 'A blank', 'B past'])
+
     def test_invalid_fields(self):
         for row in ['| | 2026-12-01 | | CS193 |',
                     '| Task | 2026-02-30 | | CS193 |',
