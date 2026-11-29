@@ -69,6 +69,23 @@ class PlannerTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertLess(result.stdout.index("Alpha"), result.stdout.index("Zebra"))
 
+    def test_grouped_classes_preserve_selection_and_overdue_precedence(self):
+        tasks = [dict(self.task('Late A', '2026-11-28'), **{'class': 'A'}),
+                 dict(self.task('Future A', priority=5), **{'class': 'A'}),
+                 dict(self.task('Late B', '2026-11-27'), **{'class': 'B'}),
+                 dict(self.task('Lower A', priority=1), **{'class': 'A'}),
+                 dict(self.task('Excluded', priority=1), **{'class': 'C'})]
+        result = self.run_plan(tasks, {'top_n': 4})
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn('Excluded', result.stdout)
+        self.assertEqual(result.stdout.count('[ ]'), 4)
+        overdue, upcoming = result.stdout.split('TO DO')
+        self.assertIn('Late A', overdue)
+        self.assertIn('Late B', overdue)
+        self.assertNotIn('Future A', overdue)
+        self.assertIn('\nA\n', upcoming)
+        self.assertLess(upcoming.index('Future A'), upcoming.index('Lower A'))
+
     def test_launchd_preview(self):
         result = subprocess.run(["python3", str(ROOT / "scripts/launchd.py")],
                                 capture_output=True, check=True)

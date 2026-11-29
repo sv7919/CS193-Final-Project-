@@ -23,6 +23,9 @@ Add your classes here before adding their assignments. Each class code must be u
 | CS193 | Tools for Computer Science |
 | MATH161 | Calculus I |
 | ENGL106 | Writing |
+| PHYS172 | Modern Mechanics |
+| CHEM115 | General Chemistry |
+| HIST151 | American History |
 
 ## Assignments
 
@@ -34,6 +37,12 @@ Add your classes here before adding their assignments. Each class code must be u
 | Review practice exam problems | 2026-12-03 | 4 | MATH161 | 2026-12-03 |
 | Draft research essay | 2026-12-05 | | ENGL106 | |
 | Submit peer review notes | 2026-12-07 | 2 | ENGL106 | |
+| Finish forces problem set | 2026-11-30 | 4 | PHYS172 | 2026-12-02 |
+| Prepare motion lab report | 2026-12-04 | | PHYS172 | |
+| Balance chemical equations | 2026-12-01 | 4 | CHEM115 | 2026-12-04 |
+| Review periodic trends | 2026-12-03 | | CHEM115 | 2026-12-04 |
+| Analyze primary sources | 2026-12-02 | 3 | HIST151 | |
+| Outline history essay | 2026-12-06 | 2 | HIST151 | |
 
 ## Adding an assignment
 

@@ -1,3 +1,11 @@
+def class_sections:
+  . as $tasks |
+  # First appearance follows priority order; keep that order within each class.
+  (reduce .[] as $task ([]; if index($task.class) == null then . + [$task.class] else . end))[] as $class |
+  "", "\($class)",
+  ($tasks[] | select(.class == $class) |
+    "[ ] \(.title) — due \(.due_date)\(if .overdue then " [OVERDUE]" else "" end) (priority \(.priority)/5)");
+
 def day:
   . as $input |
   if type != "string" then error("date must be YYYY-MM-DD") else
@@ -24,5 +32,7 @@ map(select(.completed != true) |
 sort_by((if .overdue then 0 else 1 end), (-.score), .due, .class, .title) |
 .[:$c.top_n] |
 if length == 0 then "Nothing is due, enjoy your day!"
-else "Good morning, \($c.name)! Your plan for \($today):", "",
-  (.[] | "[ ] \(.class): \(.title) — due \(.due_date)\(if .overdue then " [OVERDUE]" else "" end) (priority \(.priority)/5)") end
+else "Good morning, \($c.name)! Your plan for \($today):",
+  (map(select(.overdue)) | if length > 0 then "", "OVERDUE", class_sections else empty end),
+  (map(select(.overdue | not)) | if length > 0 then "", "TO DO", class_sections else empty end)
+end

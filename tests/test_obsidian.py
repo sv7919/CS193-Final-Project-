@@ -63,7 +63,7 @@ class ObsidianTests(unittest.TestCase):
                                      str(folder / 'config.json'), '--date', '2026-11-29'],
                                     text=True, capture_output=True)
             self.assertEqual(result.returncode, 0, result.stderr)
-            titles = [line.split(': ', 1)[1].split(' —')[0] for line in result.stdout.splitlines() if line.startswith('[ ]')]
+            titles = [line[4:].split(' —')[0] for line in result.stdout.splitlines() if line.startswith('[ ]')]
             self.assertEqual(titles, ['Z overdue', 'Today', 'Near', 'Far', 'A blank', 'B past'])
 
     def test_invalid_fields(self):
@@ -89,7 +89,7 @@ class ObsidianTests(unittest.TestCase):
 
     def test_examples_in_code_blocks_are_ignored(self):
         text = (ROOT / 'Obsidian Assignments.md').read_text()
-        self.assertEqual(len(obsidian.parse_note(text)), 6)
+        self.assertEqual(len(obsidian.parse_note(text)), 12)
 
     def test_planner_reads_note_and_reflects_edits_without_writing(self):
         with tempfile.TemporaryDirectory(prefix='obsidian vault ') as directory:

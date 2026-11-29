@@ -41,7 +41,7 @@ executed as shell code.
 ### Obsidian Markdown input
 
 The example config now reads [Obsidian Assignments.md](Obsidian%20Assignments.md),
-which contains three classes and six assignments. Copy this note into your vault,
+which contains six classes and twelve assignments. Copy this note into your vault,
 then set `assignment_file` in `config.json` to its absolute path, for example:
 
 ```json
@@ -104,7 +104,12 @@ The exam term is zero for missing or past exams. Larger scores come first;
 ties use due date, class, then title. `top_n` must be a positive integer.
 Weights must be nonnegative numbers. The planner recommends the top N unfinished
 tasks for today, including future work; it does not estimate how much fits into
-your available hours. The output checkboxes are plain text.
+your available hours. The selected tasks are grouped under class headings. Overdue tasks appear in a
+separate first section, so grouping never moves future work ahead of overdue work.
+Within each section, classes appear in order of their highest-ranked task, and
+tasks within each class retain their ranking. `top_n` is a total across all classes,
+not a per-class limit; increase it to 12 to see all twelve sample assignments.
+The output checkboxes are plain text.
 
 `rest_days` uses weekday numbers (0 = Sunday through 6 = Saturday). Its default
 is `[]`; use `[0, 6]` for weekends off. A rest day exits before reading assignments,
