@@ -62,8 +62,10 @@ Add, edit or delete table rows in Obsidian and save. The next run reads the upda
 note; no export step is needed. Invalid input reports an error instead of silently
 skipping tasks. The planner only reads your note and uses a temporary JSON file
 that is cleaned up when it exits. It does not restore interactive checkboxes or
-keep completed-task history. Markdown currently has no exam-date field, so its
-exam scoring contribution is zero. Rest days still skip assignment loading.
+keep completed-task history. Append an optional `Exam date` column after `Class` to enable exam-aware scoring.
+Use a real `YYYY-MM-DD` date or leave it blank. Older four-column tables still work.
+Upcoming exams contribute `exam_weight / (days_until_exam + 1)`; exams today get
+the full exam weight, and past or blank exams contribute zero. Rest days still skip assignment loading.
 
 ### JSON assignment format
 
