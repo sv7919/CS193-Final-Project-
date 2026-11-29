@@ -1,0 +1,47 @@
+[
+  {
+    "title": "Finish Bash planner",
+    "class": "CS193",
+    "due_date": "2026-11-30",
+    "exam_date": null,
+    "priority": 5,
+    "completed": true
+  },
+  {
+    "title": "Practice derivatives",
+    "class": "Calculus",
+    "due_date": "2026-12-02",
+    "exam_date": "2026-12-03",
+    "priority": 3,
+    "completed": true
+  },
+  {
+    "title": "Submit reading notes",
+    "class": "Writing",
+    "due_date": "2026-11-28",
+    "priority": 2,
+    "completed": true
+  },
+  {
+    "title": "Completed worksheet",
+    "class": "Calculus",
+    "due_date": "2026-11-27",
+    "priority": 1,
+    "completed": true
+  },
+  {
+    "title": "Write planner test cases",
+    "class": "CS193",
+    "due_date": "2026-11-30",
+    "priority": 5,
+    "completed": false
+  },
+  {
+    "title": "Complete integration practice",
+    "class": "Calculus",
+    "due_date": "2026-12-02",
+    "exam_date": "2026-12-03",
+    "priority": 3,
+    "completed": false
+  }
+]

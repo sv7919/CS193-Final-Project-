@@ -1,0 +1,5 @@
+config.json
+data/assignments.json
+*.log
+__pycache__/
+crontab-before-launchd.backup
