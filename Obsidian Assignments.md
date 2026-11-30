@@ -37,6 +37,18 @@ Add your classes here before adding their assignments. Each class code must be u
 | Review unit 12 videos | 2026-11-29 | | PSY120 | |
 | Study for Psychology test | 2026-12-05 | 3 | PSY120 | 2026-12-15 |
 | Review Nietzsche's core ideas | 2026-11-29 | 4 | PSY120 | |
+| Practice Git branching and merging | 2026-12-02 | 3 | CS193 | |
+| Add final project usage examples | 2026-12-05 | | CS193 | |
+| Prepare final project demonstration | 2026-12-08 | 5 | CS193 | |
+| Complete integration practice problems | 2026-12-04 | 4 | MATH165 | 2026-12-10 |
+| Review limits and continuity | 2026-12-06 | 2 | MATH165 | 2026-12-10 |
+| Finish calculus practice final | 2026-12-09 | 5 | MATH165 | 2026-12-10 |
+| Clean missing values in sample dataset | 2026-12-02 | 4 | CS176 | |
+| Practice Python dictionaries and loops | 2026-12-04 | | CS176 | |
+| Write summary of final project findings | 2026-12-08 | 4 | CS176 | |
+| Make flashcards for memory and learning | 2026-12-03 | 2 | PSY120 | 2026-12-15 |
+| Summarize research methods notes | 2026-12-07 | | PSY120 | 2026-12-15 |
+| Complete psychology practice quiz | 2026-12-12 | 4 | PSY120 | 2026-12-15 |
 
 
 ## Adding an assignment
