@@ -23,7 +23,7 @@ Add your classes here before adding their assignments. Each class code must be u
 | CS193 | Tools for Computer Science |
 | MATH165 | Calculus I |
 | CS176 | Python and Data Essentials|
-| PSY 120| Psychology |
+| PSY120 | Psychology |
 ## Assignments
 
 | Title | Due date | Priority | Class | Exam date |
@@ -33,8 +33,11 @@ Add your classes here before adding their assignments. Each class code must be u
 | Complete derivative practice | 2026-12-02 | | MATH165 | 2026-12-03 |
 | Review practice exam problems | 2026-12-03 | 4 | MATH165 | 2026-12-03 |
 | Create graphs for final project | 2026-12-06 | 5 | CS176 | |
-| Review unit 12 videos | 2026-11-29 | | PSY120| |
-| Study for Psychology test | 2026-12-05 | PSY120 | 3 | 2026-12-15 |
+| Review matplotlib documentation | 2026-12-05 | | CS176 | |
+| Review unit 12 videos | 2026-11-29 | | PSY120 | |
+| Study for Psychology test | 2026-12-05 | 3 | PSY120 | 2026-12-15 |
+| Review Nietzsche's core ideas | 2026-11-29 | 4 | PSY120 | |
+
 
 ## Adding an assignment
 

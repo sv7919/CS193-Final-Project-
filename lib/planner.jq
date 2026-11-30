@@ -4,7 +4,7 @@ def class_sections:
   (reduce .[] as $task ([]; if index($task.class) == null then . + [$task.class] else . end))[] as $class |
   "", "\($class)",
   ($tasks[] | select(.class == $class) |
-    "[ ] \(.title) — due \(.due_date)\(if .overdue then " [OVERDUE]" else "" end) (priority \(.priority)/5)");
+    "[ ] \(.title) — due \(.due_date)\(if .overdue then " [OVERDUE]" else "" end) (priority \(.priority)/5)\(if .exam_date != null then " | Exam: \(.exam_date)" else "" end)");
 
 def day:
   . as $input |
